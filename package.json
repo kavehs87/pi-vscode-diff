@@ -1,0 +1,26 @@
+{
+	"name": "pi-vscode-diff",
+	"version": "0.1.0",
+	"description": "Pi extension: /diff opens the changes your last prompt made (or the last commit) as side-by-side diffs in VS Code",
+	"type": "module",
+	"keywords": [
+		"pi-package",
+		"pi",
+		"extension",
+		"git",
+		"diff",
+		"vscode"
+	],
+	"license": "MIT",
+	"pi": {
+		"extensions": [
+			"./extensions/vscode-diff.ts"
+		]
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-coding-agent": "*"
+	},
+	"scripts": {
+		"test": "node scripts/smoke-test.mjs"
+	}
+}
