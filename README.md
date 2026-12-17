@@ -22,8 +22,10 @@ Then `/reload` in any open pi session.
 |---|---|
 | `/diff` | changes from the last prompt (fallback: last commit) |
 | `/diff prompt` | prompt changes only — no commit fallback |
-| `/diff worktree` | all current uncommitted changes vs `HEAD` |
-| `/diff commit` | the last commit's changeset (`HEAD^..HEAD`) |
+| `/diff worktree` (alias `wt`) | all current uncommitted changes vs `HEAD` |
+| `/diff commit` (aliases `head`, `last`) | the last commit's changeset (`HEAD^..HEAD`) |
+
+The subcommand is tab-completable.
 
 Each changed file opens as a `code -r --diff <before> <after>` tab (the window
 is reused if VS Code is already open). Added files show an empty left side,
@@ -41,6 +43,8 @@ At the start of every prompt the extension snapshots the working tree:
   detected too.
 
 `/diff` then diffs against that snapshot and opens the results in VS Code.
+A file the agent staged after the prompt (e.g. `git add` on one it created
+mid-prompt) is diffed against its real pre-prompt content, not against nothing.
 
 ## Requirements
 
@@ -59,6 +63,9 @@ At the start of every prompt the extension snapshots the working tree:
   (brand-new files are always detected).
 - Changes made outside pi between prompts are indistinguishable from the
   agent's changes (the snapshot is taken at prompt start, whatever the state).
+- At most 64 files are opened per `/diff` run (sorted by path; the rest are
+  reported as skipped). Side-by-side content is staged in a temp directory
+  under `$TMPDIR`; leftovers older than 24 hours are pruned automatically.
 
 ## Test
 
